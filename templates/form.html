@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Unit Converter</title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='style.css') }}"
+        />
+    </head>
+    <body>
+        <div class="converter-card">
+            <h2>Unit Converter</h2>
+
+            <div class="tabs">
+                <a href="/length" class="tab {{ 'active' if mode == 'length' }}"
+                    >Length</a
+                >
+                <a href="/weight" class="tab {{ 'active' if mode == 'weight' }}"
+                    >Weight</a
+                >
+                <a
+                    href="/temperature"
+                    class="tab {{ 'active' if mode == 'temperature' }}"
+                    >Temperature</a
+                >
+            </div>
+
+            <form method="POST">
+                <div class="form-group">
+                    <label>Enter {{ mode }} to convert</label>
+                    <input type="text" name="value" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Unit to Convert from</label>
+                    <select
+                        name="unit_from"
+                        style="
+                            width: 100%;
+                            padding: 10px;
+                            border: 3px solid #1a1a1a;
+                            border-radius: 8px;
+                        "
+                    >
+                        {% for unit in unit_list %}
+                        <option value="{{ unit }}">
+                            {{ unit.capitalize() }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Unit to Convert to</label>
+                    <select
+                        name="unit_to"
+                        style="
+                            width: 100%;
+                            padding: 10px;
+                            border: 3px solid #1a1a1a;
+                            border-radius: 8px;
+                        "
+                    >
+                        {% for unit in unit_list %}
+                        <option value="{{ unit }}">
+                            {{ unit.capitalize() }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit">Convert</button>
+            </form>
+        </div>
+    </body>
+</html>

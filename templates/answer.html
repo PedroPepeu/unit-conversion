@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Result</title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='style.css') }}"
+        />
+    </head>
+    <body>
+        <div class="converter-card">
+            <h2>Conversion Result</h2>
+
+            <p style="font-size: 18px; text-align: center">
+                You converted <strong>{{ value }} {{ unit_from }}</strong> to
+                <strong>{{ unit_to }}</strong>.
+            </p>
+
+            <h1 style="text-align: center; color: #4361ee">{{ result }}</h1>
+
+            <a href="/length">
+                <button>Back to Converter</button>
+            </a>
+        </div>
+    </body>
+</html>
